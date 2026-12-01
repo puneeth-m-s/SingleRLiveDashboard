@@ -1,0 +1,6 @@
+@SignalRLiveDashboard_HostAddress = http://localhost:5159
+
+GET {{SignalRLiveDashboard_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Meter Live Dashboard</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="dashboard">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Operations console</p>
+        <h1>Smart Meter Live Dashboard</h1>
+      </div>
+      <div id="connectionState" class="state disconnected">Disconnected</div>
+    </header>
+
+    <section class="controls card">
+      <div class="field">
+        <label for="meterId">Meter group</label>
+        <input id="meterId" value="101" maxlength="50" autocomplete="off">
+      </div>
+      <button id="joinButton" type="button">Join group</button>
+      <button id="leaveButton" class="secondary" type="button">Leave group</button>
+      <div id="subscriptionState" class="subscription">Not subscribed</div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <div class="card-heading">
+          <h2>Ping Status</h2>
+          <button id="pingOnlineButton" type="button">Send Online Ping</button>
+          <button id="pingOfflineButton" class="secondary" type="button">Send Offline Ping</button>
+        </div>
+        <div id="pingEvents" class="event-list"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-heading">
+          <h2>Command Activity</h2>
+          <button id="commandSuccessButton" type="button">Run Successful Lifecycle</button>
+          <button id="commandFailedButton" class="danger" type="button">Run Failed Lifecycle</button>
+        </div>
+        <div id="commandEvents" class="event-list"></div>
+      </article>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.17/signalr.min.js"></script>
+  <script src="/dashboard.js"></script>
+</body>
+</html>
